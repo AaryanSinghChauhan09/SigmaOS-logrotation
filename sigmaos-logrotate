@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# sigmaos-logrotate — log rotation status and manual rotation for SigmaOS.
+# logrotate dry-run + status wrapper with journal cleanup helpers.
+# Inspired by Debian logrotate and GNOME Logs disk-usage view.
+#
+# Commands:
+#   sigmaos-logrotate status        Show last rotation per log + sizes
+#   sigmaos-logrotate check          Dry-run logrotate --debug (no changes)
+#   sigmaos-logrotate rotate         Force rotation now (needs root)
+#   sigmaos-logrotate journal-usage  Show journal disk usage
+#   sigmaos-logrotate journal-vacuum SIZE
+#                                   Vacuum journal to SIZE (e.g. 500M)
+#   -h, --help                      Show this help
+#
+# Exit code: 0 ok, 1 usage error, 2 tools missing.
+
+set -u
+PROG="sigmaos-logrotate"
+SUDO="${SIGMAOS_SUDO:-sudo}"
+LOGROTATE="${SIGMAOS_LOGROTATE:-logrotate}"
+JCTL="${SIGMAOS_JCTL:-journalctl}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  status                 Per-log size and last rotation info
+  check                  Dry-run logrotate (shows what would rotate)
+  rotate                 Force rotation now (sudo)
+  journal-usage          journalctl --disk-usage
+  journal-vacuum SIZE    journalctl --vacuum-size=SIZE (e.g. 500M)
+  -h, --help             Show this help
+EOF
+}
+
+cmd_status() {
+    echo "== Largest logs in /var/log =="
+    find /var/log -type f -name '*.log' -o -name '*.log.*' 2>/dev/null | \
+        xargs -r du -h 2>/dev/null | sort -rh | head -15
+    echo
+    echo "== Compressed rotations =="
+    ls -lhS /var/log/*.gz /var/log/*.1 2>/dev/null | head -10
+}
+
+cmd_check() {
+    command -v "$LOGROTATE" >/dev/null 2>&1 || { echo "$PROG: logrotate not installed" >&2; return 2; }
+    echo "== logrotate --debug dry-run =="
+    "$SUDO" "$LOGROTATE" --debug /etc/logrotate.conf 2>&1 | \
+        grep -E 'rotating|considering|Would|log needs|does not need' | head -30 || true
+    echo
+    echo "(dry-run; no files were rotated)"
+}
+
+cmd_rotate() {
+    command -v "$LOGROTATE" >/dev/null 2>&1 || { echo "$PROG: logrotate not installed" >&2; return 2; }
+    "$SUDO" "$LOGROTATE" -f /etc/logrotate.conf && echo "Forced rotation complete"
+}
+
+cmd_journal_usage() {
+    command -v "$JCTL" >/dev/null 2>&1 || { echo "$PROG: journalctl not installed" >&2; return 2; }
+    "$JCTL" --disk-usage
+    "$JCTL" --list-boots 2>/dev/null | tail -3 | sed 's/^/  /'
+}
+
+cmd_journal_vacuum() {
+    local size="${1:-}"
+    [[ -z "$size" ]] && { echo "Usage: $PROG journal-vacuum SIZE" >&2; return 1; }
+    command -v "$JCTL" >/dev/null 2>&1 || { echo "$PROG: journalctl not installed" >&2; return 2; }
+    "$SUDO" "$JCTL" --vacuum-size="$size"
+}
+
+case "${1:-status}" in
+    status)          cmd_status ;;
+    check|dry-run)   cmd_check ;;
+    rotate|run)      cmd_rotate ;;
+    journal-usage)   cmd_journal_usage ;;
+    journal-vacuum)  shift; cmd_journal_vacuum "$@" ;;
+    -h|--help|help) usage; exit 0 ;;
+    "")             cmd_status ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac
