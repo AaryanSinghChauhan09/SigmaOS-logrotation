@@ -1,6 +1,6 @@
 ---
 name: sigmaos-logrotation-maintenance
-description: Maintain SigmaOS-logrotation (sigmaos): Log rotation — logrotate status/dry-run/force-rotate plus journal disk usage and vacuum.
+description: "Maintain SigmaOS-logrotation (sigmaos): Log rotation — logrotate status/dry-run/force-rotate plus journal disk usage and vacuum."
 ---
 
 # SigmaOS-logrotation Maintenance & Parity Skill
