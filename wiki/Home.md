@@ -4,7 +4,7 @@ Log rotation — logrotate status/dry-run/force-rotate plus journal disk usage a
 
 ## Overview
 
-`SigmaOS-logrotation` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-logrotation` — Log rotation — logrotate status/dry-run/force-rotate plus journal disk usage and vacuum. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, tested code, and SigmaOS identity only.
 
