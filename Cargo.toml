@@ -3,7 +3,7 @@ name = "sigmaos-logrotation"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS component: SigmaOS-logrotation"
+description = "Log rotation â logrotate status/dry-run/force-rotate plus journal disk usage and vacuum."
 [[bin]]
 name = "sigmaos-logrotation"
 path = "src/main.rs"
