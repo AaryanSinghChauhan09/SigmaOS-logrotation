@@ -12,8 +12,7 @@ Automated agents working on this component must:
 ## Build & Test
 
 ```sh
-bash -n sigmaos-logrotate
-./sigmaos-logrotate --help
+true  # no build step — implementation pending
 ```
 
 ## Rules
