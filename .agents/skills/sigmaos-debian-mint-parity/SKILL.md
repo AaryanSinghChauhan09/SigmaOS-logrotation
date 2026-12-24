@@ -1,6 +1,6 @@
 ---
 name: sigmaos-debian-mint-parity
-description: Debian trixie and Linux Mint parity rules for SigmaOS-logrotation (sigmaos, Rust).
+description: Debian trixie and Linux Mint parity rules for SigmaOS-logrotation (sigmaos, Shell).
 ---
 
 # SigmaOS-logrotation — Debian & Linux Mint Parity Skill
