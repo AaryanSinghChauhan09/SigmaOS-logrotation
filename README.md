@@ -2,8 +2,8 @@
 
 - **Description:** Log rotation — logrotate status/dry-run/force-rotate plus journal disk usage and vacuum.
 - **Kind:** system_tool
-- **Language:** Rust · **Maturity:** Stable
-- **Implementation:** Rust crate — 1 source file(s), ~50 non-empty LOC + shell tool(s): `sigmaos-logrotate`
+- **Language:** shell · **Maturity:** Stable
+- **Implementation:** shell tool(s): `sigmaos-logrotate`
 - **Tests:** `tests/` present
 - **Provides:** `log_management`
 
@@ -28,10 +28,6 @@ bash -n clean; journal-usage verified
 ## Quick start
 
 ```sh
-(no build recipe — see AGENTS.md)
-```
-
-```sh
 ./sigmaos-logrotate --help
 ./sigmaos-logrotate --dry-run   # safe preview where supported
 ```
@@ -44,7 +40,8 @@ bash -n clean; journal-usage verified
 ## Build & Test
 
 ```sh
-(no build recipe — see AGENTS.md)
+bash -n sigmaos-logrotate
+./sigmaos-logrotate
 ```
 
 ## Agent notes
