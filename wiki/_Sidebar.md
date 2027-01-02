@@ -1,6 +1,7 @@
 ## SigmaOS-logrotation
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-logrotation — Development Plan
 - [logrotation_Wiki](logrotation_Wiki.md) — SigmaOS-logrotation Component Wiki
 
 ## Fleet
